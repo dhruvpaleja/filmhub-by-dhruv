@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Relay's own type, as pickrelay.com loads it (served with open CORS): PP Neue Machina Inktrap Bold for display,
+   Everett for text. Inter Tight is the fallback if the hotlink is refused. */
+@font-face { font-family: "Machina"; src: url("https://pickrelay.com/_next/static/immutable/media/PPNeueMachina_InktrapBold-s.p.2h68cgyu3kmvj.otf") format("opentype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Everett"; src: url("https://pickrelay.com/_next/static/immutable/media/Everett_Regular-s.p.1j52a23g2bgvt.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+
+/* tokens read off pickrelay.com: page #0a0a0a, Relay lime #e0fe01 on buttons and logo, neutral greys */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-char: #141414;
+  --color-iron: #1f1f1f;
+  --color-mute: #8f8f8f;
+  --color-soft: #cacaca;
+  --color-lime: #e0fe01;
+  --font-sans: "Everett", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Machina", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+}
+
+html { background: var(--color-ink); color-scheme: dark; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+@layer base { h1, h2, h3 { text-wrap: balance; font-family: var(--font-display); font-weight: 700; } }
+p { text-wrap: pretty; }
+.tnum { font-variant-numeric: tabular-nums; }
+::selection { background: var(--color-lime); color: #000; }
+:focus-visible { outline: 3px solid var(--color-lime); outline-offset: 3px; border-radius: 8px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.phone { border-radius: 40px; box-shadow: 0 0 0 9px #000, 0 0 0 10px #2a2a2a, 0 40px 120px -30px rgba(224, 254, 1, .28); }
+.cta { background: var(--color-lime); color: #000; }
+.cta:hover { background: #fff; }
+.grain { background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 3px 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
